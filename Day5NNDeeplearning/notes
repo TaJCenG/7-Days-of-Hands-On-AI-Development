@@ -1,0 +1,164 @@
+#Modify the architecture by adding more hidden layers and neurons. See how it affects accuracy.
+
+# Import necessary libraries
+import tensorflow as tf
+from tensorflow.keras import layers, models
+from tensorflow.keras.datasets import mnist
+from tensorflow.keras.utils import to_categorical
+
+# Load the MNIST dataset
+(X_train, y_train), (X_test, y_test) = mnist.load_data()
+
+# Preprocess the data
+# Flatten 28x28 images into 784-dimensional vectors and normalize pixel values
+X_train = X_train.reshape((X_train.shape[0], 28 * 28)).astype('float32') / 255
+X_test = X_test.reshape((X_test.shape[0], 28 * 28)).astype('float32') / 255
+
+# Convert labels to one-hot encoding
+y_train = to_categorical(y_train)
+y_test = to_categorical(y_test)
+
+# Step 1: Define the baseline neural network architecture with one hidden layer
+def build_baseline_model():
+    model = models.Sequential()
+    model.add(layers.Dense(128, activation='relu', input_shape=(28 * 28,)))
+    model.add(layers.Dense(10, activation='softmax'))  # Output layer
+    model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])
+    return model
+
+# Step 2: Define the modified neural network architecture with more hidden layers and neurons
+def build_modified_model():
+    model = models.Sequential()
+    model.add(layers.Dense(256, activation='relu', input_shape=(28 * 28,)))  # First hidden layer
+    model.add(layers.Dense(128, activation='relu'))  # Second hidden layer
+    model.add(layers.Dense(64, activation='relu'))   # Third hidden layer
+    model.add(layers.Dense(10, activation='softmax'))  # Output layer
+    model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])
+    return model
+
+# Step 3: Train and evaluate the baseline model
+baseline_model = build_baseline_model()
+history_baseline = baseline_model.fit(X_train, y_train, epochs=10, batch_size=128, validation_data=(X_test, y_test), verbose=2)
+baseline_loss, baseline_accuracy = baseline_model.evaluate(X_test, y_test, verbose=0)
+
+# Step 4: Train and evaluate the modified model
+modified_model = build_modified_model()
+history_modified = modified_model.fit(X_train, y_train, epochs=10, batch_size=128, validation_data=(X_test, y_test), verbose=2)
+modified_loss, modified_accuracy = modified_model.evaluate(X_test, y_test, verbose=0)
+
+# Output the accuracy for both models
+print(f"Baseline Model Accuracy: {baseline_accuracy * 100:.2f}%")
+print(f"Modified Model Accuracy: {modified_accuracy * 100:.2f}%")
+#Experiment with different activation functions like Sigmoid in the hidden layers.
+
+# Import necessary libraries
+import tensorflow as tf
+from tensorflow.keras import layers, models
+from tensorflow.keras.datasets import mnist
+from tensorflow.keras.utils import to_categorical
+
+# Load the MNIST dataset
+(X_train, y_train), (X_test, y_test) = mnist.load_data()
+
+# Preprocess the data
+# Flatten 28x28 images into 784-dimensional vectors and normalize pixel values
+X_train = X_train.reshape((X_train.shape[0], 28 * 28)).astype('float32') / 255
+X_test = X_test.reshape((X_test.shape[0], 28 * 28)).astype('float32') / 255
+
+# Convert labels to one-hot encoding
+y_train = to_categorical(y_train)
+y_test = to_categorical(y_test)
+
+# Step 1: Define a neural network with ReLU activation
+def build_relu_model():
+    model = models.Sequential()
+    model.add(layers.Dense(128, activation='relu', input_shape=(28 * 28,)))  # Hidden layer with ReLU
+    model.add(layers.Dense(10, activation='softmax'))  # Output layer
+    model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])
+    return model
+
+# Step 2: Define a neural network with Sigmoid activation
+def build_sigmoid_model():
+    model = models.Sequential()
+    model.add(layers.Dense(128, activation='sigmoid', input_shape=(28 * 28,)))  # Hidden layer with Sigmoid
+    model.add(layers.Dense(10, activation='softmax'))  # Output layer
+    model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])
+    return model
+
+# Step 3: Train and evaluate the model with ReLU activation
+relu_model = build_relu_model()
+history_relu = relu_model.fit(X_train, y_train, epochs=10, batch_size=128, validation_data=(X_test, y_test), verbose=2)
+relu_loss, relu_accuracy = relu_model.evaluate(X_test, y_test, verbose=0)
+
+# Step 4: Train and evaluate the model with Sigmoid activation
+sigmoid_model = build_sigmoid_model()
+history_sigmoid = sigmoid_model.fit(X_train, y_train, epochs=10, batch_size=128, validation_data=(X_test, y_test), verbose=2)
+sigmoid_loss, sigmoid_accuracy = sigmoid_model.evaluate(X_test, y_test, verbose=0)
+
+# Output the accuracy for both models
+print(f"ReLU Model Accuracy: {relu_accuracy * 100:.2f}%")
+print(f"Sigmoid Model Accuracy: {sigmoid_accuracy * 100:.2f}%")
+#Try training for 10 epochs and plot the loss and accuracy over time to observe the learning curve.
+
+# Import necessary libraries
+import tensorflow as tf
+from tensorflow.keras import layers, models
+from tensorflow.keras.datasets import mnist
+from tensorflow.keras.utils import to_categorical
+import matplotlib.pyplot as plt
+
+# Load the MNIST dataset
+(X_train, y_train), (X_test, y_test) = mnist.load_data()
+
+# Preprocess the data
+# Flatten 28x28 images into 784-dimensional vectors and normalize pixel values
+X_train = X_train.reshape((X_train.shape[0], 28 * 28)).astype('float32') / 255
+X_test = X_test.reshape((X_test.shape[0], 28 * 28)).astype('float32') / 255
+
+# Convert labels to one-hot encoding
+y_train = to_categorical(y_train)
+y_test = to_categorical(y_test)
+
+# Define the neural network model with ReLU activation
+def build_model():
+    model = models.Sequential()
+    model.add(layers.Dense(128, activation='relu', input_shape=(28 * 28,)))  # Hidden layer with ReLU
+    model.add(layers.Dense(10, activation='softmax'))  # Output layer
+    model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])
+    return model
+
+# Build and train the model for 10 epochs
+model = build_model()
+history = model.fit(X_train, y_train, epochs=10, batch_size=128, validation_data=(X_test, y_test), verbose=2)
+
+# Plot the loss and accuracy over the epochs
+def plot_learning_curves(history):
+    # Plot accuracy
+    plt.figure(figsize=(12, 5))
+
+    # Plot Accuracy over time
+    plt.subplot(1, 2, 1)
+    plt.plot(history.history['accuracy'], label='Training Accuracy')
+    plt.plot(history.history['val_accuracy'], label='Validation Accuracy')
+    plt.title('Accuracy over 10 epochs')
+    plt.xlabel('Epochs')
+    plt.ylabel('Accuracy')
+    plt.legend()
+
+    # Plot Loss over time
+    plt.subplot(1, 2, 2)
+    plt.plot(history.history['loss'], label='Training Loss')
+    plt.plot(history.history['val_loss'], label='Validation Loss')
+    plt.title('Loss over 10 epochs')
+    plt.xlabel('Epochs')
+    plt.ylabel('Loss')
+    plt.legend()
+
+    plt.show()
+
+# Call the function to plot the learning curves
+plot_learning_curves(history)
+
+
+
+

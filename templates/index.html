@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMDB Sentiment Analysis</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
+        textarea { width: 100%; padding: 10px; font-size: 16px; }
+        button { background: #007bff; color: white; padding: 10px 20px; border: none; cursor: pointer; }
+        .result { margin-top: 20px; padding: 15px; border-radius: 5px; }
+        .positive { background: #d4edda; color: #155724; }
+        .negative { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <h1>🎬 Movie Review Sentiment</h1>
+    <p>Enter your review below:</p>
+    <form method="POST" action="/predict">
+        <textarea name="review" rows="6" placeholder="Type your review here..."></textarea>
+        <br><br>
+        <button type="submit">Analyze Sentiment</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result {{ 'positive' if prediction == 'Positive' else 'negative' }}">
+        <h3>Prediction: {{ prediction }}</h3>
+        <p>Confidence: {{ confidence }}%</p>
+    </div>
+    {% endif %}
+</body>
+</html>
